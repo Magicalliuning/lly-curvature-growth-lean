@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LLYCurvatureGrowth.lly_laplacian_comparison",
+    "LLYCurvatureGrowth.lly_rough_sphere_and_ball_bounds",
+    "LLYCurvatureGrowth.lly_explicit_direct_ball_bound",
+    "LLYCurvatureGrowth.lly_sharp_sphere_and_ball_bounds",
+    "LLYCurvatureGrowth.lly_sharpness_even_and_odd"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

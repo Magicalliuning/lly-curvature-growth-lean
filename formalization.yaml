@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp Growth Exponents for Graphs with Nonnegative Lin-Lu-Yau Curvature (arXiv:2612.33406)"
+  description: >-
+    Self-contained Lean 4 (v4.35.0, pure Mathlib) formalization of Suyu Zhao
+    (arXiv:2612.33406), proving that every connected simple unweighted graph (finite or
+    infinite) of maximum degree at most d >= 2 with nonnegative Lin-Lu-Yau curvature for
+    simple random walk satisfies the sharp uniform sphere bound |S(o, t)| <= C_d (1 + t)^(floor(d/2) - 1)
+    and sharp ball bound |B(o, R)| <= C_d R^(floor(d/2)), together with the explicit
+    d-regular bipartite sharpness constructions Z^k (even d) and Z^k box K_2 (odd d),
+    directly from the optimal-transport definition of Lin-Lu-Yau curvature.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO", "math.DG"]
+  msc2020: ["05C63", "53C23", "53A70"]
+
+sources:
+  - title: "Sharp Growth Exponents for Graphs with Nonnegative Lin--Lu--Yau Curvature"
+    authors:
+      - "Suyu Zhao"
+    id: "arXiv:2612.33406"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.33406"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes all main results of arXiv:2612.33406v1 verbatim over pure Mathlib without
+    weakened hypotheses or unproved curvature axioms: Eq. (2.1) one-sided Laplacian
+    comparison derived directly from lazy random walk transport couplings, Lemma 2.1
+    ordered geodesic tree rank inequality and stars-and-bars counting, Eq. (3.1) rough
+    polynomial sphere/ball bounds, Lemma 3.1 partition into at most M_d rooted pieces,
+    Appendix A explicit direct ball bound, Section 4 contracting sphere recurrence yielding
+    Theorem 1.1 for all finite or infinite connected graphs, and the sharp d-regular
+    bipartite examples Z^k and Z^k box K_2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization compiled and verified on Linux with Lean v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and 3-kernel lake comparator (Lean + NanoDa + con-ron)"
+      cost:
+        wall_time: "~40 minutes"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Formalized directly from arXiv:2612.33406v1 TeX source using Option-indexed optimal-transport couplings for LLY curvature, prefix-excluding lexDiffLT ordered geodesic trees, telescoping upward-edge counts, and translation-coupling sharpness for Z^k and Z^k box K_2."
+  spend_usd: "subscription-based"
+  notes: "End-to-end pure-Mathlib formalization verified with -DwarningAsError=true and 3-kernel lake comparator."
+
+fidelity:
+  divergences: >-
+    None known. Nonnegative Lin-Lu-Yau curvature is stated verbatim via the epsilon -> 0+
+    optimal transport coupling cost bound W_1(mu_x^eps, mu_y^eps) <= 1 + delta * eps for
+    lazy simple random walks on finite neighbor supports, which is equivalent to
+    liminf_{eps -> 0+} (1 - W_1(mu_x^eps, mu_y^eps)) / eps >= 0 and avoids assuming any
+    external Laplacian-comparison axiom.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: >-
+    Verified that Challenge.lean and Solution.lean match statement-for-statement using pure
+    Mathlib types (SimpleGraph, SimpleGraph.dist, Fintype, Option, Set.ncard, Nat.choose)
+    with zero custom definitions in Challenge.lean, zero sorry/admit/native_decide outside
+    Challenge.lean, and strictly standard axioms [propext, Quot.sound, Classical.choice].
+
+alignment:
+  namespace: "LLYCurvatureGrowth"
+  statements:
+    - source: "Equation (2.1) (1-Lipschitz Laplacian comparison from nonnegative LLY curvature)"
+      lean: "LLYCurvatureGrowth.lly_laplacian_comparison"
+      module: "Solution"
+      status: "proved"
+      note: "Derived directly from optimal-transport couplings of lazy random walks mu_x^eps, mu_y^eps."
+    - source: "Equation (3.1) (Preliminary uniform polynomial sphere and ball bounds)"
+      lean: "LLYCurvatureGrowth.lly_rough_sphere_and_ball_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to |S(o, t)| <= C(t + 2d, 2d) and |B(o, r)| <= C(r + 2d + 1, 2d + 1)."
+    - source: "Appendix A (Direct explicit ball volume bound)"
+      lean: "LLYCurvatureGrowth.lly_explicit_direct_ball_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to |B(o, r)| <= 2 M_d (1 + k C(r + k, k))."
+    - source: "Theorem 1.1 (Main theorem: sharp sphere O_d((1+t)^(k-1)) and ball O_d(R^k) upper bounds)"
+      lean: "LLYCurvatureGrowth.lly_sharp_sphere_and_ball_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "Holds uniformly over all finite or infinite connected simple graphs of max degree <= d."
+    - source: "Theorem 1.1 (Sharpness: d-regular bipartite Z^k and Z^k box K_2 lower bounds)"
+      lean: "LLYCurvatureGrowth.lly_sharpness_even_and_odd"
+      module: "Solution"
+      status: "proved"
+      note: "Explicitly constructs Z^k (even d) and Z^k box K_2 (odd d) with kappa_LLY >= 0 and C(t+k-1, k-1) / C(t+k, k) lower bounds."
